@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+/* =========================================================
+   PISHPEK — Design System
+   Premium kyrgyz restaurant. Dark, warm, gold-accented.
+   ========================================================= */
+
+@theme {
+  /* Brand palette ------------------------------------------------- */
+  --color-night: #0a0807;
+  --color-coal: #120d0a;
+  --color-soil: #1a120c;
+  --color-clay: #241810;
+  --color-walnut: #3a2a1f;
+  --color-bark: #4a3525;
+
+  --color-cream: #f5ede2;
+  --color-cream-soft: #e6d8c4;
+  --color-cream-muted: #c9b8a3;
+  --color-cream-dim: #8c7e6e;
+
+  --color-gold: #d4a574;
+  --color-gold-soft: #e8c89a;
+  --color-gold-deep: #b8884f;
+  --color-ember: #e07a2d;
+  --color-ember-soft: #f0a05a;
+  --color-blood: #8b1e1e;
+
+  /* Semantic ----------------------------------------------------- */
+  --color-background: var(--color-night);
+  --color-foreground: var(--color-cream);
+
+  /* Typography --------------------------------------------------- */
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-script: var(--font-marck), cursive;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  /* Spacing ------------------------------------------------------ */
+  --container-prose: 68rem;
+  --container-wide: 88rem;
+
+  /* Animation ---------------------------------------------------- */
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* =========================================================
+   Base layer
+   ========================================================= */
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--color-night);
+    scroll-behavior: smooth;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--color-night);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Премиальный скроллбар (desktop) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-night);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-walnut);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold-deep);
+  }
+
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-night);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+}
+
+/* =========================================================
+   Component primitives
+   ========================================================= */
+
+@layer components {
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    max-width: var(--container-wide);
+  }
+  @media (min-width: 640px) {
+    .container-page { padding-inline: 2rem; }
+  }
+  @media (min-width: 1024px) {
+    .container-page { padding-inline: 3rem; }
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .script {
+    font-family: var(--font-script);
+    color: var(--color-gold-soft);
+    font-weight: 400;
+  }
+
+  /* Divider — стилизованный под кыргызский орнамент */
+  .ornament {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-gold);
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    width: 2.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+  }
+
+  /* Линия с орнаментом по центру */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    color: var(--color-gold-deep);
+  }
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-walnut) 30%, var(--color-walnut) 70%, transparent);
+  }
+
+  /* Радиальная подсветка как от свечи */
+  .candle-glow {
+    background-image:
+      radial-gradient(ellipse at 50% 35%, rgba(224, 122, 45, 0.18), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, rgba(212, 165, 116, 0.08), transparent 50%);
+  }
+
+  /* Виньетка для фото */
+  .vignette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(10, 8, 7, 0.85) 100%);
+    pointer-events: none;
+  }
+
+  /* Зерно/шум поверх фото — кинематографично */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+  }
+}
+
+/* =========================================================
+   Utilities
+   ========================================================= */
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+  .mask-fade-t {
+    -webkit-mask-image: linear-gradient(to top, black 60%, transparent 100%);
+    mask-image: linear-gradient(to top, black 60%, transparent 100%);
+  }
+
+  /* Тонкий блеск на тексте (gold shimmer) */
+  .text-gold-shimmer {
+    background: linear-gradient(
+      100deg,
+      var(--color-gold-deep) 0%,
+      var(--color-gold) 30%,
+      var(--color-gold-soft) 50%,
+      var(--color-gold) 70%,
+      var(--color-gold-deep) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+
+  /* Лёгкое всплытие на скролле для статичных fallback */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .rise { animation: rise 0.9s var(--ease-emphasized) both; }
+
+  /* Кастомный курсор */
+  .cursor-none-all,
+  .cursor-none-all * {
+    cursor: none !important;
+  }
+}
+
+/* =========================================================
+   Анимации компонентов
+   ========================================================= */
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 122, 45, 0.45); }
+  50% { box-shadow: 0 0 0 14px rgba(224, 122, 45, 0); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
